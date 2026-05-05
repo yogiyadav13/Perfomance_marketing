@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Marketing Study Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --border: rgba(255,255,255,0.07);
+    --accent: #ff5e3a;
+    --accent2: #ffb347;
+    --accent3: #4fc3f7;
+    --text: #f0ede8;
+    --muted: #7a7a8c;
+    --green: #4ade80;
+    --purple: #a78bfa;
+
+    --ph1: #ff5e3a;
+    --ph2: #4fc3f7;
+    --ph3: #4ade80;
+    --ph4: #ffb347;
+    --ph5: #a78bfa;
+    --ph6: #f472b6;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .hero {
+    padding: 56px 40px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,94,58,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,94,58,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(255,94,58,0.3);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 640px;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); max-width: 520px; font-size: 15px; }
+  .meta-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 24px;
+  }
+  .pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pill strong { color: var(--text); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .dot.blue { background: var(--accent3); }
+  .dot.green { background: var(--green); }
+
+  /* Phase nav */
+  .phase-nav {
+    display: flex; overflow-x: auto; gap: 0;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+    padding: 0 40px;
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+  }
+  .phase-nav::-webkit-scrollbar { display: none; }
+  .pnav-btn {
+    padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    margin-bottom: -1px;
+  }
+  .pnav-btn:hover { color: var(--text); }
+  .pnav-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* Main layout */
+  .main { padding: 0 40px 80px; max-width: 960px; margin: 0 auto; }
+  .phase-section { padding-top: 48px; }
+  .phase-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px;
+  }
+  .phase-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .phase-header-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .phase-header-text p { color: var(--muted); font-size: 14px; }
+
+  /* Week card */
+  .week-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .week-card:hover { border-color: rgba(255,255,255,0.14); }
+  .week-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .week-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .week-title { font-weight: 500; font-size: 15px; flex: 1; }
+  .week-time { color: var(--muted); font-size: 13px; flex-shrink: 0; }
+  .week-chevron {
+    color: var(--muted);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+  .week-card.open .week-chevron { transform: rotate(180deg); }
+  .week-body { display: none; padding: 0 22px 22px; }
+  .week-card.open .week-body { display: block; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* Topics */
+  .topics-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topic-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* Resources */
+  .resource-list { display: flex; flex-direction: column; gap: 8px; }
+  .resource-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .resource-item:hover { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); }
+  .res-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .res-icon.yt { background: rgba(255,0,0,0.15); color: #ff4444; }
+  .res-icon.doc { background: rgba(79,195,247,0.12); color: var(--accent3); }
+  .res-icon.course { background: rgba(164,139,250,0.12); color: var(--purple); }
+  .res-icon.free { background: rgba(74,222,128,0.12); color: var(--green); }
+  .res-info { flex: 1; min-width: 0; }
+  .res-title { font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .res-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .res-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    align-self: flex-start;
+  }
+  .badge-free { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-paid { background: rgba(255,179,71,0.15); color: var(--accent2); }
+  .badge-cert { background: rgba(164,139,250,0.15); color: var(--purple); }
+
+  /* Task list */
+  .task-list { display: flex; flex-direction: column; gap: 6px; }
+  .task-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; color: var(--muted);
+  }
+  .task-check {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    background: var(--surface2);
+  }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-radius: 100px;
+    height: 4px;
+    margin: 6px 0 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: var(--accent);
+  }
+
+  /* Phase colors */
+  .p1 { background: rgba(255,94,58,0.12); color: var(--ph1); }
+  .p2 { background: rgba(79,195,247,0.12); color: var(--ph2); }
+  .p3 { background: rgba(74,222,128,0.12); color: var(--ph3); }
+  .p4 { background: rgba(255,179,71,0.12); color: var(--ph4); }
+  .p5 { background: rgba(167,139,250,0.12); color: var(--ph5); }
+  .p6 { background: rgba(244,114,182,0.12); color: var(--ph6); }
+
+  .p1-border { border-left: 3px solid var(--ph1); }
+  .p2-border { border-left: 3px solid var(--ph2); }
+  .p3-border { border-left: 3px solid var(--ph3); }
+  .p4-border { border-left: 3px solid var(--ph4); }
+  .p5-border { border-left: 3px solid var(--ph5); }
+  .p6-border { border-left: 3px solid var(--ph6); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  @media (max-width: 600px) {
+    .hero, .main, .phase-nav { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">&#128640; 24-Week Plan</div>
+  <h1>Performance Marketing<br><span>Study Roadmap</span></h1>
+  <p>A complete week-by-week plan built for complete beginners targeting fresher jobs in India. 3–4 hours/day, 6 days/week.</p>
+  <div class="meta-pills">
+    <div class="pill"><span class="dot"></span> <strong>Goal:</strong> Fresher job in India</div>
+    <div class="pill"><span class="dot blue"></span> <strong>Time:</strong> 3–4 hrs/day</div>
+    <div class="pill"><span class="dot green"></span> <strong>Duration:</strong> 24 weeks</div>
+  </div>
+</div>
+
+<nav class="phase-nav">
+  <button class="pnav-btn active" onclick="scrollToPhase('p1',this)">Phase 1 — Foundations</button>
+  <button class="pnav-btn" onclick="scrollToPhase('p2',this)">Phase 2 — Paid Ads</button>
+  <button class="pnav-btn" onclick="scrollToPhase('p3',this)">Phase 3 — Analytics</button>
+  <button class="pnav-btn" onclick="scrollToPhase('p4',this)">Phase 4 — Creative &amp; CRO</button>
+  <button class="pnav-btn" onclick="scrollToPhase('p5',this)">Phase 5 — Advanced</button>
+  <button class="pnav-btn" onclick="scrollToPhase('p6',this)">Phase 6 — Job Ready</button>
+</nav>
+
+<div class="main">
+
+<!-- ========== PHASE 1 ========== -->
+<section class="phase-section" id="p1">
+  <div class="phase-header">
+    <div class="phase-number p1">Phase 1</div>
+    <div class="phase-header-text">
+      <h2>Foundations &amp; Marketing Mindset</h2>
+      <p>Weeks 1–4 &nbsp;·&nbsp; Build the mental model before touching any platform</p>
+    </div>
+  </div>
+
+  <!-- Week 1 -->
+  <div class="week-card p1-border open" id="w1">
+    <div class="week-header" onclick="toggleWeek('w1')">
+      <span class="week-badge p1">Week 1</span>
+      <span class="week-title">What is performance marketing?</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Digital marketing vs performance marketing</span>
+        <span class="topic-chip">The marketing funnel (TOFU / MOFU / BOFU)</span>
+        <span class="topic-chip">Key terms: impressions, clicks, conversions</span>
+        <span class="topic-chip">CPC, CPM, CPA, CTR, ROAS, ROI</span>
+        <span class="topic-chip">Owned vs paid vs earned media</span>
+      </div>
+
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=bixR-KIJKYM" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">What is Digital Marketing? — Simplilearn (YouTube)</div>
+            <div class="res-meta">~45 min · Perfect starting point for absolute beginners</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=lRKy_iJxzqU" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Performance Marketing Explained — Neil Patel (YouTube)</div>
+            <div class="res-meta">~12 min · Great for understanding performance vs brand marketing</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://blog.hubspot.com/marketing/digital-marketing-metrics" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">Digital Marketing KPIs & Metrics Guide — HubSpot Blog</div>
+            <div class="res-meta">Read + bookmark · Essential glossary of terms you'll use every day</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Fundamentals of Digital Marketing — Google Digital Garage</div>
+            <div class="res-meta">26 modules · Free certification · Modules 1–5 this week</div>
+          </div>
+          <span class="res-badge badge-free">Free + Cert</span>
+        </a>
+      </div>
+
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Create a Google account and explore Google Ads dashboard (don't spend anything)</div>
+        <div class="task-item"><div class="task-check"></div>Write definitions of 15 key metrics in your own words</div>
+        <div class="task-item"><div class="task-check"></div>Enroll in Google Digital Garage — complete modules 1–5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 2 -->
+  <div class="week-card p1-border" id="w2">
+    <div class="week-header" onclick="toggleWeek('w2')">
+      <span class="week-badge p1">Week 2</span>
+      <span class="week-title">Attribution, funnel &amp; buyer psychology</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Attribution models (last click, linear, data-driven)</span>
+        <span class="topic-chip">Customer journey mapping</span>
+        <span class="topic-chip">Intent: awareness → consideration → decision</span>
+        <span class="topic-chip">Retargeting logic</span>
+        <span class="topic-chip">LTV and CAC basics</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=fb0Q-0A7ks8" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Attribution Models Explained — Google Ads (YouTube)</div>
+            <div class="res-meta">~10 min · Official explanation of attribution from Google</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://support.google.com/analytics/answer/10596866" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">Attribution modeling in GA4 — Google Support Docs</div>
+            <div class="res-meta">Official documentation · Clear breakdown with examples</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=_MRlttjpXIY" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Customer Lifetime Value (LTV) Explained — Adam Erhart</div>
+            <div class="res-meta">~8 min · Understand CAC vs LTV — critical for interview questions</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Google Digital Garage — Modules 6–12</div>
+            <div class="res-meta">Continue your free certification this week</div>
+          </div>
+          <span class="res-badge badge-free">Free + Cert</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Draw a funnel diagram for a real Indian D2C brand (Mamaearth, boAt, etc.) — TOFU to conversion</div>
+        <div class="task-item"><div class="task-check"></div>Complete Google Digital Garage modules 6–12</div>
+        <div class="task-item"><div class="task-check"></div>Calculate LTV and CAC for a hypothetical product using template formulas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 3 -->
+  <div class="week-card p1-border" id="w3">
+    <div class="week-header" onclick="toggleWeek('w3')">
+      <span class="week-badge p1">Week 3</span>
+      <span class="week-title">Competitive research &amp; market analysis</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">How to research competitors' ads</span>
+        <span class="topic-chip">Meta Ad Library</span>
+        <span class="topic-chip">Google Ads Transparency Center</span>
+        <span class="topic-chip">SimilarWeb for traffic research</span>
+        <span class="topic-chip">Landing page teardowns</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.facebook.com/ads/library" target="_blank">
+          <div class="res-icon free">&#128269;</div>
+          <div class="res-info">
+            <div class="res-title">Meta Ad Library — Facebook/Instagram</div>
+            <div class="res-meta">Tool · Search any brand's live ads for free — use daily</div>
+          </div>
+          <span class="res-badge badge-free">Free Tool</span>
+        </a>
+        <a class="resource-item" href="https://adstransparency.google.com" target="_blank">
+          <div class="res-icon free">&#128269;</div>
+          <div class="res-info">
+            <div class="res-title">Google Ads Transparency Center</div>
+            <div class="res-meta">Tool · See any advertiser's Google Ads — great for research</div>
+          </div>
+          <span class="res-badge badge-free">Free Tool</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=nU-IIXmVnvM" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">How to Research Competitor Ads (Step by Step) — Nate Smoyer</div>
+            <div class="res-meta">~18 min · Practical walkthrough for beginners</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Google Digital Garage — Modules 13–19 (finish course)</div>
+            <div class="res-meta">Complete and claim your Google certification</div>
+          </div>
+          <span class="res-badge badge-cert">Certification</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Pick 3 Indian D2C brands — analyse their ads on Meta Library and Google Ads center</div>
+        <div class="task-item"><div class="task-check"></div>Finish Google Digital Garage and download your certificate</div>
+        <div class="task-item"><div class="task-check"></div>Write a 1-page competitor ad analysis document</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 4 -->
+  <div class="week-card p1-border" id="w4">
+    <div class="week-header" onclick="toggleWeek('w4')">
+      <span class="week-badge p1">Week 4</span>
+      <span class="week-title">Revision + First certification attempt</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Revise all metrics and terminology</span>
+        <span class="topic-chip">Practice explaining concepts out loud</span>
+        <span class="topic-chip">Prepare for Google Ads Search certification</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://skillshop.withgoogle.com" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Google Skillshop — Google Ads Search Certification</div>
+            <div class="res-meta">Free official certification · Study the Search Ads course this week</div>
+          </div>
+          <span class="res-badge badge-cert">Certification</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=oX4puopTFUs" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Google Ads Certification Prep — Simplilearn (YouTube)</div>
+            <div class="res-meta">~2 hrs · Full prep walkthrough for the exam</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Attempt Google Ads Search Certification on Skillshop</div>
+        <div class="task-item"><div class="task-check"></div>Create a "cheat sheet" of all Phase 1 concepts in one page</div>
+        <div class="task-item"><div class="task-check"></div>Share your Google Digital Garage certificate on LinkedIn</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHASE 2 ========== -->
+<section class="phase-section" id="p2">
+  <div class="phase-header">
+    <div class="phase-number p2">Phase 2</div>
+    <div class="phase-header-text">
+      <h2>Paid Advertising Platforms</h2>
+      <p>Weeks 5–10 &nbsp;·&nbsp; Master Google Ads and Meta Ads — the two skills every Indian employer asks about</p>
+    </div>
+  </div>
+
+  <div class="week-card p2-border" id="w5">
+    <div class="week-header" onclick="toggleWeek('w5')">
+      <span class="week-badge p2">Week 5</span>
+      <span class="week-title">Google Ads — Search campaigns</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Account structure: campaigns → ad groups → ads</span>
+        <span class="topic-chip">Keyword match types (broad, phrase, exact, negative)</span>
+        <span class="topic-chip">Quality Score and Ad Rank</span>
+        <span class="topic-chip">Ad copy: headlines, descriptions, extensions</span>
+        <span class="topic-chip">Search terms report</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=xoRTXoVDV0Y" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Google Ads Tutorial for Beginners 2024 — Aaron Young (YouTube)</div>
+            <div class="res-meta">~3.5 hrs · Full Search campaign walkthrough — best free course</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://skillshop.withgoogle.com/googleads" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Google Skillshop — Search Ads Study Material</div>
+            <div class="res-meta">Official docs + practice exam · Read modules on keyword strategy</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://support.google.com/google-ads/answer/2400400" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">Keyword Match Types — Official Google Ads Help</div>
+            <div class="res-meta">Definitive guide · Read this until you can explain all 3 types</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Set up a Google Ads account (no budget needed for structure practice)</div>
+        <div class="task-item"><div class="task-check"></div>Build a mock Search campaign for a fictional Indian brand (e.g. a shoe store)</div>
+        <div class="task-item"><div class="task-check"></div>Write 5 sets of RSA headlines + descriptions</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p2-border" id="w6">
+    <div class="week-header" onclick="toggleWeek('w6')">
+      <span class="week-badge p2">Week 6</span>
+      <span class="week-title">Google Ads — Bidding, Display &amp; Shopping</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Bidding strategies: Manual CPC, Target CPA, Target ROAS, Max Conversions</span>
+        <span class="topic-chip">Display network — placements, targeting, creatives</span>
+        <span class="topic-chip">Google Shopping — product feeds, Merchant Center</span>
+        <span class="topic-chip">Performance Max campaigns</span>
+        <span class="topic-chip">Remarketing lists (RLSA)</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/c/GoogleAds" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Official Google Ads YouTube Channel</div>
+            <div class="res-meta">Watch playlists on Smart Bidding and Performance Max</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=BKKsJb0-hBM" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Google Shopping Ads Complete Tutorial — Ben Heath</div>
+            <div class="res-meta">~1 hr · Merchant Center + feed setup explained clearly</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://support.google.com/google-ads/answer/2497941" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">About bidding strategies — Google Ads Help</div>
+            <div class="res-meta">Official reference · Bookmark and re-read often</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Map out which bidding strategy to use in 5 different campaign scenarios</div>
+        <div class="task-item"><div class="task-check"></div>Create a mock Shopping campaign structure for a fashion brand</div>
+        <div class="task-item"><div class="task-check"></div>Attempt Google Ads Search certification exam if not done in Week 4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p2-border" id="w7">
+    <div class="week-header" onclick="toggleWeek('w7')">
+      <span class="week-badge p2">Week 7</span>
+      <span class="week-title">Meta Ads — Fundamentals &amp; campaign structure</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Meta Business Suite setup</span>
+        <span class="topic-chip">Campaign → Ad set → Ad structure</span>
+        <span class="topic-chip">Campaign objectives (Awareness / Traffic / Leads / Sales)</span>
+        <span class="topic-chip">Core targeting: demographics, interests, behaviors</span>
+        <span class="topic-chip">Custom audiences &amp; Lookalike audiences</span>
+        <span class="topic-chip">Meta Pixel basics</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.facebookblueprint.com" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Meta Blueprint — Official Free Learning Platform</div>
+            <div class="res-meta">100+ free courses · Start with "Introduction to Facebook Advertising"</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=Dh5LQJNZW6o" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Meta (Facebook) Ads for Beginners — Ben Heath (YouTube)</div>
+            <div class="res-meta">~2.5 hrs · Best free beginner Meta Ads course on YouTube</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/c/BenHeathMarketing" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Ben Heath — Meta Ads YouTube Channel</div>
+            <div class="res-meta">Subscribe · Consistently the best Meta Ads content online</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Set up a Meta Business Manager account</div>
+        <div class="task-item"><div class="task-check"></div>Build a mock Facebook Lead Gen campaign for a Hyderabad real estate brand</div>
+        <div class="task-item"><div class="task-check"></div>Complete 3 Meta Blueprint courses</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p2-border" id="w8">
+    <div class="week-header" onclick="toggleWeek('w8')">
+      <span class="week-badge p2">Week 8</span>
+      <span class="week-title">Meta Ads — Advantage+, retargeting &amp; scaling</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Advantage+ campaigns (AI-driven)</span>
+        <span class="topic-chip">Retargeting: website visitors, video viewers, page engagers</span>
+        <span class="topic-chip">Ad formats: image, video, carousel, collection</span>
+        <span class="topic-chip">Budget optimization (CBO vs ABO)</span>
+        <span class="topic-chip">Reading Meta Ads Manager reports</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=yjKHTRhOJ1s" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Meta Advantage+ Campaigns Explained — Ben Heath</div>
+            <div class="res-meta">~25 min · Must-watch as Advantage+ is now dominant in Meta</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=sOZ3R7y71gg" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Facebook Retargeting Strategy 2024 — Billy Gene Is Marketing</div>
+            <div class="res-meta">~20 min · Great funnel-based retargeting breakdown</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.facebookblueprint.com" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Meta Blueprint — "Manage Ads" &amp; "Measure Results" courses</div>
+            <div class="res-meta">Complete 3 more courses toward Meta certification</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Design a full-funnel Meta campaign (cold → warm → hot) on paper</div>
+        <div class="task-item"><div class="task-check"></div>Analyse 5 ads from Indian brands using the Meta Ad Library — note what works</div>
+        <div class="task-item"><div class="task-check"></div>Complete 3 more Meta Blueprint courses</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p2-border" id="w9">
+    <div class="week-header" onclick="toggleWeek('w9')">
+      <span class="week-badge p2">Week 9</span>
+      <span class="week-title">LinkedIn, YouTube &amp; other platforms</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">LinkedIn Ads — for B2B lead gen (big in India)</span>
+        <span class="topic-chip">YouTube Ads — skippable, bumper, in-feed</span>
+        <span class="topic-chip">Programmatic basics — DSPs, RTB, ad exchanges</span>
+        <span class="topic-chip">When to use which platform</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=q5Pt80Cp9mM" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">LinkedIn Ads Tutorial for Beginners — AJ Wilcox</div>
+            <div class="res-meta">~1.5 hrs · Best free LinkedIn Ads beginner guide</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=FKo8cc296ZE" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">YouTube Ads Tutorial 2025 — Ivan Mana</div>
+            <div class="res-meta">~45 min · Step-by-step YouTube campaign setup</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://business.linkedin.com/marketing-solutions/learning-center" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">LinkedIn Marketing Solutions Learning Center</div>
+            <div class="res-meta">Free official LinkedIn courses with certificate</div>
+          </div>
+          <span class="res-badge badge-cert">Free + Cert</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Map out platform choice strategy: which brand should use which platform and why</div>
+        <div class="task-item"><div class="task-check"></div>Complete LinkedIn Marketing Fundamentals certification</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p2-border" id="w10">
+    <div class="week-header" onclick="toggleWeek('w10')">
+      <span class="week-badge p2">Week 10</span>
+      <span class="week-title">Phase 2 revision + Google Ads certifications</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Revise all ad platform structures</span>
+        <span class="topic-chip">Practice campaign planning for different industries</span>
+        <span class="topic-chip">Certification exam prep</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://skillshop.withgoogle.com" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Google Skillshop — All Certifications</div>
+            <div class="res-meta">Target: Search + Display + Shopping certifications this week</div>
+          </div>
+          <span class="res-badge badge-cert">Certification</span>
+        </a>
+        <a class="resource-item" href="https://www.facebookblueprint.com" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Meta Blueprint — Meta Certified Digital Marketing Associate exam</div>
+            <div class="res-meta">Attempt the paid certification if budget allows (~$150)</div>
+          </div>
+          <span class="res-badge badge-paid">Optional Paid</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Pass Google Search Ads, Display Ads, and Shopping Ads certifications</div>
+        <div class="task-item"><div class="task-check"></div>Build a 2-page "Campaign Planning Template" you can reuse in interviews</div>
+        <div class="task-item"><div class="task-check"></div>Add all certifications to LinkedIn</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHASE 3 ========== -->
+<section class="phase-section" id="p3">
+  <div class="phase-header">
+    <div class="phase-number p3">Phase 3</div>
+    <div class="phase-header-text">
+      <h2>Analytics &amp; Tracking</h2>
+      <p>Weeks 11–14 &nbsp;·&nbsp; Candidates who understand data get hired — those who don't get rejected</p>
+    </div>
+  </div>
+
+  <div class="week-card p3-border" id="w11">
+    <div class="week-header" onclick="toggleWeek('w11')">
+      <span class="week-badge p3">Week 11</span>
+      <span class="week-title">Google Analytics 4 (GA4) — Core setup</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">GA4 vs Universal Analytics differences</span>
+        <span class="topic-chip">Events, parameters, conversions</span>
+        <span class="topic-chip">Dimensions vs metrics</span>
+        <span class="topic-chip">Acquisition reports</span>
+        <span class="topic-chip">User vs session vs event-based model</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=r4GRWnBV9gE" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">GA4 Complete Tutorial for Beginners — Measureschool (YouTube)</div>
+            <div class="res-meta">~2.5 hrs · The best free GA4 beginner course on YouTube</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://skillshop.withgoogle.com/googleanalytics" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Google Skillshop — Google Analytics Certification</div>
+            <div class="res-meta">Free official course + certification — complete this week</div>
+          </div>
+          <span class="res-badge badge-cert">Free + Cert</span>
+        </a>
+        <a class="resource-item" href="https://analytics.google.com/analytics/academy/" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">Google Analytics Academy — GA4 Course</div>
+            <div class="res-meta">Official Google learning course — structured and beginner friendly</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Set up GA4 on a free demo site or your own blog</div>
+        <div class="task-item"><div class="task-check"></div>Explore the Google Analytics Demo Account (available free on Google)</div>
+        <div class="task-item"><div class="task-check"></div>Complete GA4 course on Google Analytics Academy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p3-border" id="w12">
+    <div class="week-header" onclick="toggleWeek('w12')">
+      <span class="week-badge p3">Week 12</span>
+      <span class="week-title">Conversion tracking &amp; Google Tag Manager</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">What is Google Tag Manager (GTM)</span>
+        <span class="topic-chip">Tags, triggers, variables</span>
+        <span class="topic-chip">Setting up Google Ads conversion tracking</span>
+        <span class="topic-chip">Meta Pixel + Conversions API</span>
+        <span class="topic-chip">UTM parameters — source, medium, campaign, content</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=mFjv7vgLRdQ" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Google Tag Manager Tutorial for Beginners — Measureschool</div>
+            <div class="res-meta">~2 hrs · Best free GTM tutorial for marketers (not developers)</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://ga-dev-tools.google/campaign-url-builder/" target="_blank">
+          <div class="res-icon free">&#128279;</div>
+          <div class="res-info">
+            <div class="res-title">Google Campaign URL Builder — Free Tool</div>
+            <div class="res-meta">Practice building UTM links for different campaign types</div>
+          </div>
+          <span class="res-badge badge-free">Free Tool</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=VYbpBb4u5hY" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Meta Pixel Setup Complete Guide — Ben Heath</div>
+            <div class="res-meta">~40 min · Pixel events + Conversions API explained</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Set up GTM on a test website and fire at least 3 custom events</div>
+        <div class="task-item"><div class="task-check"></div>Create a UTM tracking spreadsheet template for 5 campaigns</div>
+        <div class="task-item"><div class="task-check"></div>Pass the Google Analytics (GA4) Certification on Skillshop</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p3-border" id="w13">
+    <div class="week-header" onclick="toggleWeek('w13')">
+      <span class="week-badge p3">Week 13</span>
+      <span class="week-title">Reporting — Looker Studio &amp; Excel</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Looker Studio (formerly Data Studio) basics</span>
+        <span class="topic-chip">Connecting GA4 and Google Ads to dashboards</span>
+        <span class="topic-chip">Excel/Sheets: VLOOKUP, pivot tables for ad data</span>
+        <span class="topic-chip">Key metrics to report: CPA, ROAS, CTR trends</span>
+        <span class="topic-chip">How to present data to a client or manager</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=6FTupahH7n8" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Looker Studio Tutorial for Beginners — Leila Gharani (YouTube)</div>
+            <div class="res-meta">~1.5 hrs · Learn to build a clean marketing dashboard</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://lookerstudio.google.com" target="_blank">
+          <div class="res-icon free">&#128202;</div>
+          <div class="res-info">
+            <div class="res-title">Google Looker Studio — Free Dashboard Tool</div>
+            <div class="res-meta">Build your first marketing dashboard this week</div>
+          </div>
+          <span class="res-badge badge-free">Free Tool</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=0bpP1jBiMCM" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Excel for Digital Marketers — Simplilearn</div>
+            <div class="res-meta">~1 hr · Pivot tables, charts, and data cleanup for ad reports</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Build a marketing performance dashboard in Looker Studio using GA4 demo data</div>
+        <div class="task-item"><div class="task-check"></div>Create an Excel template for weekly performance reporting</div>
+        <div class="task-item"><div class="task-check"></div>Write a mock "weekly performance report" for a hypothetical brand</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p3-border" id="w14">
+    <div class="week-header" onclick="toggleWeek('w14')">
+      <span class="week-badge p3">Week 14</span>
+      <span class="week-title">A/B testing &amp; funnel analysis</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">A/B test setup — hypothesis, control vs variant</span>
+        <span class="topic-chip">Statistical significance basics</span>
+        <span class="topic-chip">Testing ad copy, creatives, landing pages</span>
+        <span class="topic-chip">Funnel drop-off analysis in GA4</span>
+        <span class="topic-chip">Cohort analysis basics</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://support.google.com/google-ads/answer/6192497" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">About ad experiments — Google Ads Help</div>
+            <div class="res-meta">Official guide to A/B testing inside Google Ads</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=_jSHlYjG3Uc" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">A/B Testing for Marketers — CXL Institute (YouTube)</div>
+            <div class="res-meta">~30 min · Clear explanation of testing methodology</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Design 3 A/B test plans for different elements (copy, creative, landing page)</div>
+        <div class="task-item"><div class="task-check"></div>Explore GA4 funnel exploration report using demo account</div>
+        <div class="task-item"><div class="task-check"></div>Compile Phase 3 learnings into a personal "Analytics Playbook" doc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHASE 4 ========== -->
+<section class="phase-section" id="p4">
+  <div class="phase-header">
+    <div class="phase-number p4">Phase 4</div>
+    <div class="phase-header-text">
+      <h2>Creative Strategy &amp; CRO</h2>
+      <p>Weeks 15–18 &nbsp;·&nbsp; Great creatives and converting landing pages — where campaigns win or lose</p>
+    </div>
+  </div>
+
+  <div class="week-card p4-border" id="w15">
+    <div class="week-header" onclick="toggleWeek('w15')">
+      <span class="week-badge p4">Week 15</span>
+      <span class="week-title">Ad copywriting that converts</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">AIDA framework for ads</span>
+        <span class="topic-chip">Headlines, hooks, CTAs</span>
+        <span class="topic-chip">Writing for Google RSAs vs Meta ads</span>
+        <span class="topic-chip">Pain point vs aspiration angle</span>
+        <span class="topic-chip">Social proof in ad copy</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=E8FVBLsFWlg" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Ad Copywriting for Beginners — Alex Cattoni (YouTube)</div>
+            <div class="res-meta">~1 hr · Practical copywriting frameworks for paid ads</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://adespresso.com/blog/facebook-ad-copy/" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">Facebook Ad Copy Guide — AdEspresso Blog</div>
+            <div class="res-meta">Examples + formulas · Great reference with real ad examples</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Write 10 sets of ad copy for 5 different Indian brands using different angles</div>
+        <div class="task-item"><div class="task-check"></div>Analyse 10 high-performing ads from Meta Library — identify the hook formula</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p4-border" id="w16">
+    <div class="week-header" onclick="toggleWeek('w16')">
+      <span class="week-badge p4">Week 16</span>
+      <span class="week-title">Landing page optimization &amp; CRO</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">What makes a landing page convert</span>
+        <span class="topic-chip">Above-the-fold design principles</span>
+        <span class="topic-chip">Page speed and mobile optimization</span>
+        <span class="topic-chip">Trust signals: reviews, badges, testimonials</span>
+        <span class="topic-chip">Heatmaps using Hotjar (free plan)</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=jMKM3s8P7RY" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Landing Page Optimization — Neil Patel (YouTube)</div>
+            <div class="res-meta">~30 min · High conversion landing page teardown</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.hotjar.com" target="_blank">
+          <div class="res-icon free">&#128202;</div>
+          <div class="res-info">
+            <div class="res-title">Hotjar — Free Heatmap &amp; Session Recording Tool</div>
+            <div class="res-meta">Free plan · Understand how users interact with pages</div>
+          </div>
+          <span class="res-badge badge-free">Free Tool</span>
+        </a>
+        <a class="resource-item" href="https://unbounce.com/landing-pages/" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">Unbounce Landing Page Blog</div>
+            <div class="res-meta">Tons of CRO case studies and real teardowns with data</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Critique 5 Indian brand landing pages — write a CRO improvement report for each</div>
+        <div class="task-item"><div class="task-check"></div>Build a simple landing page using Carrd or Unbounce free trial</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p4-border" id="w17">
+    <div class="week-header" onclick="toggleWeek('w17')">
+      <span class="week-badge p4">Week 17</span>
+      <span class="week-title">Video &amp; creative strategy for paid social</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Video ad structure: hook (0–3s), body, CTA</span>
+        <span class="topic-chip">UGC (User Generated Content) ads</span>
+        <span class="topic-chip">Static vs video — when to use which</span>
+        <span class="topic-chip">Reels / Shorts ad formats</span>
+        <span class="topic-chip">Creative brief writing</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=NMRDMbvixwE" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">How to Make Video Ads That Convert — VidTao (YouTube)</div>
+            <div class="res-meta">~40 min · Video ad scripting and structure breakdown</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.canva.com" target="_blank">
+          <div class="res-icon free">&#127912;</div>
+          <div class="res-info">
+            <div class="res-title">Canva — Free Design Tool</div>
+            <div class="res-meta">Create ad creatives · Learn ad size specs for each platform</div>
+          </div>
+          <span class="res-badge badge-free">Free Tool</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Write 3 video ad scripts using the hook-body-CTA structure</div>
+        <div class="task-item"><div class="task-check"></div>Design 5 static ad creatives in Canva for a fictional D2C brand</div>
+        <div class="task-item"><div class="task-check"></div>Write a creative brief template you'll use in your portfolio</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p4-border" id="w18">
+    <div class="week-header" onclick="toggleWeek('w18')">
+      <span class="week-badge p4">Week 18</span>
+      <span class="week-title">Creative testing &amp; Phase 4 revision</span>
+      <span class="week-time">~18 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">DCO (Dynamic Creative Optimization)</span>
+        <span class="topic-chip">Creative fatigue — how to detect and fix</span>
+        <span class="topic-chip">Ad frequency and its impact on CPMs</span>
+        <span class="topic-chip">Scaling winning creatives</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/c/BenHeathMarketing" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Ben Heath — Creative Testing Playlist (YouTube)</div>
+            <div class="res-meta">Watch his recent videos on creative iteration and scaling</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Design a creative testing matrix: 3 hooks × 2 formats × 2 CTAs = 12 variants</div>
+        <div class="task-item"><div class="task-check"></div>Compile Phase 4 into a "Creative Strategy Playbook" document</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHASE 5 ========== -->
+<section class="phase-section" id="p5">
+  <div class="phase-header">
+    <div class="phase-number p5">Phase 5</div>
+    <div class="phase-header-text">
+      <h2>Advanced &amp; India-Specific Skills</h2>
+      <p>Weeks 19–22 &nbsp;·&nbsp; E-commerce, D2C, app marketing — the high-demand sectors in Indian startups</p>
+    </div>
+  </div>
+
+  <div class="week-card p5-border" id="w19">
+    <div class="week-header" onclick="toggleWeek('w19')">
+      <span class="week-badge p5">Week 19</span>
+      <span class="week-title">E-commerce &amp; D2C performance marketing</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Google Shopping + Merchant Center deep dive</span>
+        <span class="topic-chip">Meta catalogue campaigns</span>
+        <span class="topic-chip">Dynamic product ads (DPA)</span>
+        <span class="topic-chip">D2C funnel: cold → retarget → upsell</span>
+        <span class="topic-chip">Amazon/Flipkart sponsored ads (India-specific)</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=gBmBTFJZRMI" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">D2C Facebook Ads Strategy — Marin Perez (YouTube)</div>
+            <div class="res-meta">~45 min · Full-funnel D2C approach with Indian brand examples</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://advertising.amazon.in/resources/getting-started" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">Amazon Ads India — Getting Started Guide</div>
+            <div class="res-meta">Sponsored Products, Brands, Display — India-specific docs</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Analyse a popular Indian D2C brand (e.g. Noise, Wakefit) — reverse engineer their ad funnel</div>
+        <div class="task-item"><div class="task-check"></div>Build a mock e-commerce campaign plan with full funnel stages and budget allocation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p5-border" id="w20">
+    <div class="week-header" onclick="toggleWeek('w20')">
+      <span class="week-badge p5">Week 20</span>
+      <span class="week-title">App marketing &amp; lead generation campaigns</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Google UAC (Universal App Campaigns)</span>
+        <span class="topic-chip">Meta App Install campaigns</span>
+        <span class="topic-chip">CPI, IPM, retention metrics</span>
+        <span class="topic-chip">Lead gen campaigns: Facebook leads, Google leads</span>
+        <span class="topic-chip">Lead quality vs lead volume trade-off</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=wKROcM-WKF4" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">App Install Campaigns — Google Ads (YouTube)</div>
+            <div class="res-meta">~25 min · Official walkthrough of UAC campaign setup</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=7Mf19xfqJf0" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Facebook Lead Ads Complete Guide — Social Media Examiner</div>
+            <div class="res-meta">~35 min · Best practices for Facebook lead gen (big in Indian real estate/education)</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Build a mock app install campaign plan for a fintech app (UPI, loans etc.)</div>
+        <div class="task-item"><div class="task-check"></div>Design a lead gen campaign for an ed-tech brand (huge in India)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p5-border" id="w21">
+    <div class="week-header" onclick="toggleWeek('w21')">
+      <span class="week-badge p5">Week 21</span>
+      <span class="week-title">Budget management, forecasting &amp; scaling</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">How to build a media plan and budget allocation</span>
+        <span class="topic-chip">ROAS forecasting</span>
+        <span class="topic-chip">Horizontal vs vertical scaling</span>
+        <span class="topic-chip">When to scale vs pause a campaign</span>
+        <span class="topic-chip">Monthly budget pacing</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=Jt-pHmkFnFw" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">How to Scale Facebook Ads — Ben Heath (YouTube)</div>
+            <div class="res-meta">~30 min · Horizontal vs vertical scaling strategies</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://blog.hubspot.com/marketing/media-plan" target="_blank">
+          <div class="res-icon doc">&#128196;</div>
+          <div class="res-info">
+            <div class="res-title">How to Create a Media Plan — HubSpot Blog</div>
+            <div class="res-meta">Step-by-step media planning with budget allocation templates</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Build a ₹1 lakh/month media plan across Google + Meta for a D2C brand</div>
+        <div class="task-item"><div class="task-check"></div>Create a ROAS forecasting spreadsheet using historical benchmarks</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p5-border" id="w22">
+    <div class="week-header" onclick="toggleWeek('w22')">
+      <span class="week-badge p5">Week 22</span>
+      <span class="week-title">AI tools in performance marketing</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">Using ChatGPT for ad copy generation</span>
+        <span class="topic-chip">AI in Google Ads (PMax, smart bidding)</span>
+        <span class="topic-chip">AI image tools for ad creatives (Canva AI, Adobe Firefly)</span>
+        <span class="topic-chip">Automated rules in Google Ads &amp; Meta</span>
+        <span class="topic-chip">AI for audience insights</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.youtube.com/watch?v=fT9NoFHKTPM" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">ChatGPT for Digital Marketers — Neil Patel (YouTube)</div>
+            <div class="res-meta">~20 min · Real prompts for ad copy, targeting research, reporting</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=4WA2v1LHxaI" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Google Performance Max (PMax) Explained — Aaron Young</div>
+            <div class="res-meta">~50 min · Deep dive into AI-driven campaign type</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Use ChatGPT to generate 20 ad copy variants — test quality vs writing manually</div>
+        <div class="task-item"><div class="task-check"></div>Set up 5 automated rules in a Google Ads demo account</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHASE 6 ========== -->
+<section class="phase-section" id="p6">
+  <div class="phase-header">
+    <div class="phase-number p6">Phase 6</div>
+    <div class="phase-header-text">
+      <h2>Job Ready — Portfolio &amp; Interview Prep</h2>
+      <p>Weeks 23–24 &nbsp;·&nbsp; Convert your skills into a job offer</p>
+    </div>
+  </div>
+
+  <div class="week-card p6-border" id="w23">
+    <div class="week-header" onclick="toggleWeek('w23')">
+      <span class="week-badge p6">Week 23</span>
+      <span class="week-title">Build your portfolio &amp; case studies</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Topics to cover</div>
+      <div class="topics-grid">
+        <span class="topic-chip">What to include in a performance marketing portfolio</span>
+        <span class="topic-chip">Writing mock case studies</span>
+        <span class="topic-chip">Freelance 1–2 small projects for real data</span>
+        <span class="topic-chip">LinkedIn profile optimization</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.notion.so" target="_blank">
+          <div class="res-icon free">&#128203;</div>
+          <div class="res-info">
+            <div class="res-title">Notion — Build your portfolio / case study doc</div>
+            <div class="res-meta">Free · Create shareable case studies and campaign templates</div>
+          </div>
+          <span class="res-badge badge-free">Free Tool</span>
+        </a>
+        <a class="resource-item" href="https://www.linkedin.com/learning/" target="_blank">
+          <div class="res-icon course">&#127891;</div>
+          <div class="res-info">
+            <div class="res-title">LinkedIn — Optimize your profile for performance marketing roles</div>
+            <div class="res-meta">Add certifications, write a strong headline, list tools</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Weekly tasks</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Build 2 full campaign case studies (mock) — include strategy, ad copy, metrics</div>
+        <div class="task-item"><div class="task-check"></div>Try to get 1 freelance project on Internshala, Fiverr, or via LinkedIn</div>
+        <div class="task-item"><div class="task-check"></div>Update LinkedIn with all certifications and portfolio links</div>
+        <div class="task-item"><div class="task-check"></div>Build a Notion page as your personal portfolio</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-card p6-border" id="w24">
+    <div class="week-header" onclick="toggleWeek('w24')">
+      <span class="week-badge p6">Week 24</span>
+      <span class="week-title">Interview prep &amp; job applications</span>
+      <span class="week-time">~20 hrs total</span>
+      <span class="week-chevron">&#8964;</span>
+    </div>
+    <div class="week-body">
+      <div class="section-label">Common interview questions</div>
+      <div class="topics-grid">
+        <span class="topic-chip">"What is ROAS and how do you improve it?"</span>
+        <span class="topic-chip">"Campaign performing poorly — walk me through your diagnosis"</span>
+        <span class="topic-chip">"Difference between CPA and CPL?"</span>
+        <span class="topic-chip">"How would you plan a ₹5 lakh monthly budget?"</span>
+        <span class="topic-chip">"What tools have you used?"</span>
+        <span class="topic-chip">"Google Ads vs Meta Ads — when to use which?"</span>
+      </div>
+      <div class="section-label">Resources</div>
+      <div class="resource-list">
+        <a class="resource-item" href="https://www.internshala.com" target="_blank">
+          <div class="res-icon free">&#128188;</div>
+          <div class="res-info">
+            <div class="res-title">Internshala — Performance Marketing Internships India</div>
+            <div class="res-meta">Top platform for fresher marketing jobs in India — apply daily</div>
+          </div>
+          <span class="res-badge badge-free">Job Platform</span>
+        </a>
+        <a class="resource-item" href="https://www.linkedin.com/jobs/" target="_blank">
+          <div class="res-icon free">&#128188;</div>
+          <div class="res-info">
+            <div class="res-title">LinkedIn Jobs — Search "Performance Marketing" + India</div>
+            <div class="res-meta">Filter: Fresher / Entry level / 0–2 years experience</div>
+          </div>
+          <span class="res-badge badge-free">Job Platform</span>
+        </a>
+        <a class="resource-item" href="https://www.youtube.com/watch?v=YnjGHBzH09c" target="_blank">
+          <div class="res-icon yt">▶</div>
+          <div class="res-info">
+            <div class="res-title">Digital Marketing Interview Q&amp;A — Simplilearn (YouTube)</div>
+            <div class="res-meta">~45 min · Common interview questions with model answers</div>
+          </div>
+          <span class="res-badge badge-free">Free</span>
+        </a>
+      </div>
+      <div class="section-label">Final checklist</div>
+      <div class="task-list">
+        <div class="task-item"><div class="task-check"></div>Google Ads Search, Display &amp; Shopping certifications ✓</div>
+        <div class="task-item"><div class="task-check"></div>Google Analytics (GA4) certification ✓</div>
+        <div class="task-item"><div class="task-check"></div>Google Digital Garage certificate ✓</div>
+        <div class="task-item"><div class="task-check"></div>Meta Blueprint courses completed ✓</div>
+        <div class="task-item"><div class="task-check"></div>2 campaign case studies in portfolio ✓</div>
+        <div class="task-item"><div class="task-check"></div>Looker Studio dashboard screenshot in portfolio ✓</div>
+        <div class="task-item"><div class="task-check"></div>LinkedIn profile complete with certs and portfolio ✓</div>
+        <div class="task-item"><div class="task-check"></div>Applied to 10+ roles on Internshala + LinkedIn ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end .main -->
+
+<script>
+function toggleWeek(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+function scrollToPhase(id, btn) {
+  document.querySelectorAll('.pnav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// Open first card of each phase by default
+</script>
+</body>
+</html>
